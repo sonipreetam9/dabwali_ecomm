@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login - {{ config('shop.name', 'DesiKisan Organics') }}</title>
+    <title>Admin Login - {{ $company['name'] }}</title>
+    <link rel="icon" type="image/png" href="{{ asset($company['logo']) }}">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -15,11 +16,9 @@
             <div class="col-md-6 col-lg-5 col-xl-4">
                 <div class="adm-login-card">
                     <div class="text-center mb-4">
-                        <div class="adm-login-logo mx-auto mb-3">
-                            <i class="bi bi-flower1"></i>
-                        </div>
-                        <h4 class="fw-bold mb-1">{{ config('shop.name', 'DesiKisan Organics') }}</h4>
-                        <p class="text-muted small mb-0">Sign in to manage products, packs &amp; customers</p>
+                        <img src="{{ asset($company['logo']) }}" alt="{{ $company['name'] }}" class="img-fluid mb-3" style="max-height: 76px;">
+                        <h4 class="fw-bold mb-1">{{ $company['name'] }}</h4>
+                        <p class="text-muted small mb-0">{{ $company['tagline'] }} &bull; Admin Panel</p>
                     </div>
 
                     @if(session('error'))

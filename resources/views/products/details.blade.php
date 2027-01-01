@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $product->name . ' (' . $product->formatted_packing . ') - ' . config('shop.name'))
+@section('title', $product->name . ' (' . $product->formatted_packing . ') - ' . $company['name'])
 
 @section('content')
 @php
@@ -86,7 +86,7 @@
 
                     <p class="text-muted mb-4">{{ $product->short_description }}</p>
 
-                    <!-- Packing Specifications Table -->
+                    <!-- Packing, Manufacturing & FSSAI Specifications -->
                     <div class="eco-spec-box p-3 rounded-3 mb-4">
                         <div class="row g-2 small">
                             <div class="col-6"><strong>Net Weight / Volume:</strong> {{ $product->formatted_packing }}</div>
@@ -98,7 +98,9 @@
                                     <span class="text-danger fw-semibold">Out of Stock</span>
                                 @endif
                             </div>
-                            <div class="col-6"><strong>Ordering:</strong> Cart + Direct WhatsApp</div>
+                            <div class="col-6"><strong>Quality:</strong> 100% Organic &amp; Chemical Free</div>
+                            <div class="col-6"><strong>Mfg. &amp; Mkt. By:</strong> {{ $company['manufactured_by'] }}</div>
+                            <div class="col-6"><strong>FSSAI Lic. No.:</strong> {{ $company['fssai_no'] }}</div>
                         </div>
                     </div>
 
@@ -133,9 +135,9 @@
 
                     <!-- Quick Single-Product WhatsApp Inquiry -->
                     @php
-                        $singleWaText = "Hello " . config('shop.name') . ", I am interested in:\n*" . $product->name . "* (" . $product->formatted_packing . ") - Rs. " . number_format($product->sale_price, 2);
+                        $singleWaText = "Hello " . $company['name'] . ", I am interested in:\n*" . $product->name . "* (" . $product->formatted_packing . ") - Rs. " . number_format($product->sale_price, 2);
                     @endphp
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('shop.whatsapp_number')) }}?text={{ urlencode($singleWaText) }}"
+                    <a href="https://wa.me/{{ $company['whatsapp'] }}?text={{ urlencode($singleWaText) }}"
                        target="_blank"
                        class="btn btn-outline-success w-100 py-2">
                         <i class="bi bi-whatsapp me-2"></i>Quick Inquiry on WhatsApp

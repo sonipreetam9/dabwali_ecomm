@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Panel') - {{ config('shop.name', 'DesiKisan Organics') }}</title>
+    <title>@yield('title', 'Admin Panel') - {{ $company['name'] }}</title>
+    <link rel="icon" type="image/png" href="{{ asset($company['logo']) }}">
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,9 +30,9 @@
     <aside class="adm-sidebar" id="admSidebar">
         <div class="adm-sidebar-brand">
             <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none">
-                <span class="adm-brand-logo"><i class="bi bi-flower1"></i></span>
+                <img src="{{ asset($company['logo']) }}" alt="{{ $company['name'] }}" class="bg-white rounded-3 p-1" style="height: 38px; width: 38px; object-fit: contain;">
                 <div>
-                    <div class="adm-brand-name">{{ config('shop.name', 'DesiKisan') }}</div>
+                    <div class="adm-brand-name">{{ $company['short_name'] }}</div>
                     <div class="adm-brand-tag">Admin Control</div>
                 </div>
             </a>
@@ -46,7 +47,7 @@
                 <i class="bi bi-speedometer2"></i><span>Dashboard</span>
             </a>
 
-                        <div class="adm-nav-label">Catalog &amp; Storefront</div>
+            <div class="adm-nav-label">Catalog &amp; Storefront</div>
             <a href="{{ route('admin.banners.index') }}" class="adm-nav-item {{ request()->routeIs('admin.banners.*') ? 'active' : '' }}">
                 <i class="bi bi-images"></i><span>Home Banners</span>
             </a>
@@ -124,7 +125,7 @@
             </div>
         </header>
 
-        <!-- Flash Alerts -->
+        <!-- Flash Alerts & Content -->
         <div class="adm-content">
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show adm-alert" role="alert">
